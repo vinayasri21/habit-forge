@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Habit Forge – Build Better. Every Day.</title>
+<style>
+:root{color-scheme:light;--bg:#f3f5fa;--card:#fff;--tx:#111827;--mut:#5b6785;--pri:#0f45d4;--pri2:#e4ecfc;--ln:#d5dcec;--ok:#6cc27a;--okbg:#e4f4e3;--warn:#f6b73c;--bar:#f4a79a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+
+
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;font-size:14px}
+header{background:var(--card);color:var(--tx);padding:14px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--ln)}
+.logo{width:38px;height:38px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;font-weight:800}
+header h1{font-size:18px;margin:0;letter-spacing:1px}header small{display:block;opacity:.8;font-size:10px;letter-spacing:1.5px}
+header .sp{flex:1}
+button,input,select{font:inherit;color:inherit}
+.btn{background:var(--pri);color:#fff;border:0;border-radius:8px;padding:8px 14px;cursor:pointer}
+.btn.ghost{background:var(--pri2);color:var(--pri)}.btn.sm{padding:5px 10px;font-size:12px}
+nav{display:flex;gap:6px;padding:10px 14px;overflow-x:auto;background:var(--card);border-bottom:1px solid var(--ln)}
+nav button{border:0;background:none;padding:8px 14px;border-radius:20px;cursor:pointer;color:var(--mut);white-space:nowrap;font-weight:600}
+nav button.on{background:var(--pri);color:#fff}
+main{max-width:1200px;margin:0 auto;padding:14px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:14px;margin-bottom:14px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.stat{flex:1;min-width:110px;border-radius:10px;padding:10px;text-align:center;border:1px solid var(--ln)}
+.stat b{display:block;font-size:20px}.stat span{display:block;font-size:10px;color:#34507f;letter-spacing:1.5px;font-weight:700}
+.s1{background:#d5e3fb;border-color:#9dbcf0}.s2{background:#d3ecd2;border-color:#98d197}.s3{background:#fdf0b5;border-color:#ecd267}.w0{background:#eaf1fd}.w1{background:#e4f4e3}.strip{background:var(--pri);color:#fff;display:flex;justify-content:space-around;flex-wrap:wrap;gap:8px;padding:12px;font-size:11px;font-weight:700;letter-spacing:1px}
+h2{font-size:14px;letter-spacing:1px;color:var(--tx);margin:0 0 10px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid var(--ln);padding:3px 4px;text-align:center;font-size:12px}
+th{background:var(--pri2);font-weight:600}
+td.n{text-align:left;min-width:150px}
+td input[type=text],td input[type=number]{width:100%;border:0;background:transparent;padding:4px}
+td input[type=number]{width:46px;text-align:center}
+input[type=checkbox]{width:17px;height:17px;accent-color:var(--pri);cursor:pointer}
+.wk{background:var(--okbg)}
+.chart{display:flex;align-items:flex-end;gap:2px;height:110px}
+.chart div{flex:1;background:var(--bar);border-radius:3px 3px 0 0;min-height:2px;position:relative}
+.chart div.t{background:var(--ok)}
+.lbl{display:flex;gap:2px;font-size:9px;color:var(--mut)}.lbl span{flex:1;text-align:center}
+.bar{height:8px;background:var(--pri2);border-radius:5px;overflow:hidden;min-width:60px}.bar i{display:block;height:100%;background:var(--pri)}
+.donut{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;flex:none}
+.donut div{width:84px;height:84px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:22px;font-weight:800}
+input.m,select.m{border:1px solid var(--ln);background:var(--card);padding:7px 10px;border-radius:8px}
+.x{border:0;background:none;color:#d44;cursor:pointer;font-size:15px}
+.todo{display:flex;align-items:center;gap:10px;padding:8px 4px;border-bottom:1px solid var(--ln)}
+.todo.d span{text-decoration:line-through;color:var(--mut)}.todo span{flex:1}
+.muted{color:var(--mut);font-size:12px}body{background:linear-gradient(120deg,#e6eeff,#f1e8ff,#ffeee6,#e6f8ee,#e6eeff);background-size:300% 300%;animation:bgm 16s ease infinite}@keyframes bgm{50%{background-position:100% 50%}}#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1}#fx{position:fixed;inset:0;width:100%;height:100%;z-index:25;pointer-events:none}header,nav{background:rgba(255,255,255,.7);backdrop-filter:blur(10px)}.card{background:rgba(255,255,255,.82);backdrop-filter:blur(8px);box-shadow:0 6px 18px rgba(15,69,212,.12);transition:transform .25s,box-shadow .25s}.card:hover{transform:perspective(900px) rotateX(1.5deg) translateY(-3px);box-shadow:0 16px 32px rgba(15,69,212,.22)}.btn{box-shadow:0 4px 0 #0a2f9a;transition:transform .1s}.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #0a2f9a}.btn.ghost{box-shadow:0 3px 0 #bccdf3}nav button{box-shadow:0 3px 0 rgba(0,0,0,.1)}nav button.on{box-shadow:0 4px 0 #0a2f9a;transform:translateY(-2px)}.hero{transform-style:preserve-3d;transition:transform .15s;will-change:transform}.av{transform:translateZ(40px);animation:fl 3s ease-in-out infinite;box-shadow:0 8px 0 rgba(0,0,0,.2)}@keyframes fl{50%{transform:translateY(-7px) rotate(7deg)}}.fl{box-shadow:0 5px 0 rgba(0,0,0,.2)}input[type=checkbox]{filter:drop-shadow(0 2px 0 rgba(15,69,212,.35))}#hy{position:fixed;inset:0;display:grid;place-items:center;z-index:30;pointer-events:none;opacity:0;background:radial-gradient(circle,rgba(106,61,240,.45),transparent 70%)}#hy.on{animation:hy 2.5s forwards}#hy>div{text-align:center;color:#fff;font-weight:900;font-size:clamp(38px,11vw,96px);letter-spacing:2px;text-shadow:0 6px 0 #0a2f9a,0 14px 30px rgba(0,0,0,.4)}#hy b{display:block;font-size:clamp(70px,20vw,160px);animation:sp 1s ease-out}#hy small{display:block;font-size:clamp(13px,3.5vw,22px);letter-spacing:3px}@keyframes hy{0%{opacity:0;transform:scale(.4) rotateX(60deg)}15%{opacity:1;transform:scale(1.1)}85%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.25)}}@keyframes sp{from{transform:rotateY(-540deg) scale(.2)}to{transform:rotateY(0) scale(1)}}.hero{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:linear-gradient(135deg,#0f45d4,#6a3df0);color:#fff;border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 8px 24px rgba(15,69,212,.35)}.av{font-size:34px;background:rgba(255,255,255,.18);width:62px;height:62px;border-radius:16px;display:grid;place-items:center}.hi{flex:1;min-width:180px}.lvl{font-weight:800;letter-spacing:1.5px}.hi small,.fl small{opacity:.85;font-size:10px;letter-spacing:1px;font-weight:700}.xpb{height:12px;background:rgba(255,255,255,.25);border-radius:8px;overflow:hidden;margin:6px 0}.xpb i{display:block;height:100%;background:linear-gradient(90deg,#ffd84d,#ff9f1c);border-radius:8px;transition:width .5s}.fl{background:rgba(255,255,255,.16);border-radius:12px;padding:8px 14px;text-align:center}.fl b{font-size:20px;display:block}.bdg{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.bd{background:var(--card);border:1px solid var(--ln);border-radius:20px;padding:6px 12px;font-size:12px;font-weight:700}.bd.lk{filter:grayscale(1);opacity:.45}#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,40px);background:#111827;color:#ffd84d;padding:10px 18px;border-radius:24px;font-weight:800;opacity:0;transition:.3s;z-index:9;pointer-events:none;white-space:nowrap}#toast.on{opacity:1;transform:translate(-50%,0)}input[type=checkbox]:checked{animation:pop .3s}@keyframes pop{50%{transform:scale(1.7)}}
+</style></head><body>
+<header><div class="logo">HF</div><div><h1>HABIT FORGE</h1><small>BUILD BETTER. EVERY DAY.</small></div><div class="sp"></div>
+<button class="btn ghost sm" id="tc">🎉 Celebrate</button><button class="btn ghost sm" id="rs">Reset</button></header>
+<nav id="nav"></nav><main id="app"></main><canvas id="bg"></canvas><canvas id="fx"></canvas><div id="hy"><div><b>👏</b><span id="hyt">HOORAY!</span><small id="hys"></small></div></div><div id="toast"></div><div class="strip"><span>BUILD BETTER HABITS</span><span>STAY CONSISTENT</span><span>ACHIEVE YOUR GOALS</span><span>SEE REAL PROGRESS</span></div>
+<script>
+var MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+var DEF={h:['Morning meditation','Exercise','Healthy breakfast','Drink 3L water','Read 10 pages','Journaling','Skincare routine','Limit social media','No junk food','Sleep by 11 PM'].map(function(n,i){return{id:'h'+i,n:n,g:25}}),
+w:['Grocery shopping','Budget review','Laundry day','Clean room','Call family'].map(function(n,i){return{id:'w'+i,n:n,g:4}}),c:{},wc:{},t:{}};
+var S;try{S=JSON.parse(localStorage.getItem('hf26'))}catch(e){}
+if(!S||!S.h)S=JSON.parse(JSON.stringify(DEF));
+function save(){try{localStorage.setItem('hf26',JSON.stringify(S))}catch(e){}}
+var now=new Date(),tab='daily',Y=now.getFullYear(),M=now.getMonth();
+var TABS=[['daily','Daily Tracker'],['weekly','Weekly'],['monthly','Monthly Dashboard'],['todo','To-Do List']];
+function p2(n){return(n<10?'0':'')+n}
+function ym(y,m){return y+'-'+p2(m+1)}
+function dim(y,m){return new Date(y,m+1,0).getDate()}
+function cnt(id,pre){var n=0;for(var k in S.c)if(k.indexOf(pre)===0&&k.split('|')[1]===id)n++;return n}
+function pc(a,b){return b?Math.round(a/b*100):0}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
+function mbar(){var o='<select class="m" data-a="mo">';for(var i=0;i<12;i++)o+='<option value="'+i+'"'+(i==M?' selected':'')+'>'+MN[i]+'</option>';
+return o+'</select> <input class="m" type="number" data-a="yr" value="'+Y+'" style="width:84px">'}
+function daily(){var d=dim(Y,M),pre=ym(Y,M),H=S.h,tot=0,done=0,days=[];
+for(var i=1;i<=d;i++){var c=0;H.forEach(function(h){if(S.c[pre+'-'+p2(i)+'|'+h.id])c++});days.push(pc(c,H.length));done+=c}
+tot=H.length*d;var today=(now.getFullYear()==Y&&now.getMonth()==M)?now.getDate():0;
+var o='<div class="card row">'+mbar()+'<div class="stat s1"><span>DAILY HABITS</span><b>'+done+'/'+tot+'</b></div><div class="stat s2"><span>WEEKLY HABITS</span><b>'+Object.keys(S.wc).filter(function(k){return k.indexOf(pre+'|')===0}).length+'/'+(S.w.length*5)+'</b></div><div class="stat s3"><span>MONTHLY PROGRESS</span><b>'+pc(done,tot)+'%</b></div></div>';
+o+='<div class="card"><h2>DAILY PROGRESS</h2><div class="chart">'+days.map(function(v,i){return'<div class="'+(i+1==today?'t':'')+'" style="height:'+Math.max(v,2)+'%" title="Day '+(i+1)+': '+v+'%"></div>'}).join('')+'</div><div class="lbl">'+days.map(function(v,i){return'<span>'+(i+1)+'</span>'}).join('')+'</div></div>';
+o+='<div class="card scroll"><table><tr><th>HABIT</th><th>GOAL</th>';
+for(i=1;i<=d;i++)o+='<th class="w'+(Math.floor((i-1)/7)%2)+'"'+(i==today?' style="background:var(--pri);color:#fff"':'')+'>'+i+'</th>';o+='<th>DONE</th><th>%</th><th></th></tr>';
+H.forEach(function(h,r){var n=cnt(h.id,pre);o+='<tr><td class="n"><input type="text" value="'+esc(h.n)+'" data-a="hn" data-i="'+r+'"></td><td><input type="number" min="1" max="31" value="'+h.g+'" data-a="hg" data-i="'+r+'"></td>';
+for(i=1;i<=d;i++){var k=pre+'-'+p2(i)+'|'+h.id;o+='<td class="w'+(Math.floor((i-1)/7)%2)+'"><input type="checkbox" data-a="ck" data-k="'+k+'"'+(S.c[k]?' checked':'')+'></td>'}
+o+='<td><b>'+n+'</b></td><td style="min-width:80px"><div class="bar"><i style="width:'+Math.min(100,pc(n,h.g))+'%"></i></div>'+pc(n,h.g)+'%</td><td><button class="x" data-a="hd" data-i="'+r+'" title="Delete">×</button></td></tr>'});
+return o+'</table><p><button class="btn sm" data-a="ha">+ Add habit</button> <span class="muted">Edit names and goals right in the table. Everything saves automatically on this device.</span></p></div>'}
+function weekly(){var pre=ym(Y,M),W=S.w,tot=0,done=0;
+var o='<div class="card row">'+mbar()+'<span class="muted">Tick each week you complete the habit.</span></div><div class="card scroll"><table><tr><th>WEEKLY HABIT</th><th>GOAL</th>';
+for(var i=1;i<=5;i++)o+='<th>WEEK '+i+'</th>';o+='<th>PROGRESS</th><th></th></tr>';
+W.forEach(function(h,r){var n=0;o+='<tr><td class="n"><input type="text" value="'+esc(h.n)+'" data-a="wn" data-i="'+r+'"></td><td><input type="number" min="1" max="5" value="'+Math.min(h.g,5)+'" data-a="wg" data-i="'+r+'"></td>';
+for(i=1;i<=5;i++){var k=pre+'|'+h.id+'|'+i,c=S.wc[k];if(c)n++;o+='<td><input type="checkbox" data-a="wk" data-k="'+k+'"'+(c?' checked':'')+'></td>'}
+done+=n;tot+=5;o+='<td style="min-width:90px"><div class="bar"><i style="width:'+Math.min(100,pc(n,h.g))+'%"></i></div>'+n+'/'+h.g+'</td><td><button class="x" data-a="wd" data-i="'+r+'">×</button></td></tr>'});
+o+='</table><p><button class="btn sm" data-a="wa">+ Add weekly habit</button></p></div>';
+var v=pc(done,tot);return o+'<div class="card row"><div class="donut" style="background:conic-gradient(var(--pri) '+v*3.6+'deg,var(--pri2) 0)"><div>'+v+'%</div></div><div><h2>WEEKLY OVERVIEW</h2><b>'+done+'</b> of '+tot+' weekly check-ins done in '+MN[M]+' '+Y+'</div></div>'}
+function monthly(){var o='<div class="card row"><b>Year</b> <input class="m" type="number" data-a="yr" value="'+Y+'" style="width:90px"></div>';
+var mt=[],mp=[];for(var m=0;m<12;m++){var c=0;S.h.forEach(function(h){c+=cnt(h.id,ym(Y,m))});mt.push(c);mp.push(pc(c,S.h.length*dim(Y,m)))}
+o+='<div class="card"><h2>MONTHLY PROGRESS</h2><div class="chart">'+mp.map(function(v,i){return'<div class="'+(i==now.getMonth()&&Y==now.getFullYear()?'t':'')+'" style="height:'+Math.max(v,2)+'%" title="'+MN[i]+': '+v+'%"></div>'}).join('')+'</div><div class="lbl">'+MN.map(function(m){return'<span>'+m+'</span>'}).join('')+'</div></div>';
+o+='<div class="card scroll"><h2>HABIT × MONTH (days completed)</h2><table><tr><th>HABIT</th>'+MN.map(function(m){return'<th>'+m+'</th>'}).join('')+'<th>TOTAL</th></tr>';
+S.h.forEach(function(h){var t=0;o+='<tr><td class="n">'+esc(h.n)+'</td>';for(var m=0;m<12;m++){var c=cnt(h.id,ym(Y,m));t+=c;o+='<td>'+(c||'')+'</td>'}o+='<td><b>'+t+'</b></td></tr>'});
+o+='<tr class="wk"><td class="n"><b>Total</b></td>'+mt.map(function(v){return'<td><b>'+v+'</b></td>'}).join('')+'<td><b>'+mt.reduce(function(a,b){return a+b},0)+'</b></td></tr></table></div>';
+return o+'<div class="card row"><div class="stat s1"><b>'+S.h.length+'</b><span>DAILY HABITS</span></div><div class="stat s2"><b>'+S.w.length+'</b><span>WEEKLY HABITS</span></div></div>'}
+function todo(){var pre=ym(Y,M),L=S.t[pre]||[],d=L.filter(function(x){return x.d}).length;
+var o='<div class="card row">'+mbar()+'</div><div class="card"><h2>TO-DO · '+MN[M].toUpperCase()+' '+Y+'</h2><div class="row" style="margin-bottom:8px"><input class="m" id="ti" placeholder="Add a task…" style="flex:1"><button class="btn" data-a="ta">Add</button></div>';
+L.forEach(function(x,i){o+='<div class="todo'+(x.d?' d':'')+'"><input type="checkbox" data-a="tk" data-i="'+i+'"'+(x.d?' checked':'')+'><span>'+esc(x.t)+'</span><button class="x" data-a="td" data-i="'+i+'">×</button></div>'});
+return o+'<p class="muted">'+pc(d,L.length)+'% complete</p><div class="bar"><i style="width:'+pc(d,L.length)+'%"></i></div></div>'}
+function fd(d){return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())}
+function stats(){var days={},tc=0,k;for(k in S.c){var d=k.split('|')[0];days[d]=(days[d]||0)+1;tc++}
+var wc=Object.keys(S.wc).length,td=0;for(var m in S.t)S.t[m].forEach(function(x){if(x.d)td++});
+var xp=tc*10+wc*25+td*5,lv=Math.floor(Math.sqrt(xp/40))+1,base=(lv-1)*(lv-1)*40,next=lv*lv*40;
+var st=0,dt=new Date(),tk=fd(dt);if(!days[tk])dt.setDate(dt.getDate()-1);while(days[fd(dt)]){st++;dt.setDate(dt.getDate()-1)}
+var pf=0;for(k in days)if(days[k]>=S.h.length)pf++;S.best=Math.max(S.best||0,st);var b=S.best;
+var bd=[['🌱','First Step',tc>=1],['🔥','3-Day Streak',b>=3],['⚡','7-Day Streak',b>=7],['👑','30-Day Streak',b>=30],['💯','100 Check-ins',tc>=100],['🌟','Perfect Day',pf>=1],['🚀','Level 5',lv>=5]];
+return{xp:xp,lv:lv,base:base,next:next,st:st,pf:pf,today:days[tk]||0,bd:bd,nb:bd.filter(function(x){return x[2]}).length}}
+var TT=['Rookie','Explorer','Challenger','Warrior','Champion','Legend'];
+function hero(){var s=stats();return'<div class="hero"><div class="av">🎮</div><div class="hi"><div class="lvl">LEVEL '+s.lv+' · '+TT[Math.min(Math.floor((s.lv-1)/2),5)].toUpperCase()+'</div><div class="xpb"><i style="width:'+pc(s.xp-s.base,s.next-s.base)+'%"></i></div><small>'+s.xp+' / '+s.next+' XP · +10 per habit, +25 per weekly, +5 per task</small></div><div class="fl"><b>🔥 '+s.st+'</b><small>DAY STREAK</small></div><div class="fl"><b>🎯 '+s.today+'/'+S.h.length+'</b><small>TODAY\'S QUESTS</small></div></div><div class="bdg">'+s.bd.map(function(x){return'<span class="bd'+(x[2]?'':' lk')+'" title="'+x[1]+'">'+x[0]+' '+x[1]+'</span>'}).join('')+'</div>'}
+var tt;function toast(m){var t=document.getElementById('toast');t.textContent=m;t.className='on';clearTimeout(tt);tt=setTimeout(function(){t.className=''},2200)}
+function colRun(a,k){var p=k.split('|'),L=a=='ck'?S.h:S.w,i=-1,j,n=1,f=function(j){return a=='ck'?S.c[p[0]+'|'+L[j].id]:S.wc[p[0]+'|'+L[j].id+'|'+p[2]]};L.forEach(function(h,x){if(h.id==p[1])i=x});for(j=i-1;j>=0&&f(j);j--)n++;for(j=i+1;j<L.length&&f(j);j++)n++;return n}
+function monthly2(){var o='<div class="card row"><b>HABIT PLANNER</b> <span class="muted">Set up once and track habits across 12 months.</span><span style="flex:1"></span><b>Year</b> <input class="m" type="number" data-a="yr" value="'+Y+'" style="width:90px"></div>',mt=[];
+for(var m=0;m<12;m++){var c=0;S.h.forEach(function(h){c+=cnt(h.id,ym(Y,m))});mt.push(pc(c,S.h.length*dim(Y,m)))}
+var ch='<div class="chart">'+mt.map(function(v,i){return'<div style="height:'+Math.max(v,3)+'%;background:#9dbcf0" title="'+MN[i]+' '+v+'%"></div>'}).join('')+'</div><div class="lbl">'+MN.map(function(x){return'<span>'+x+'</span>'}).join('')+'</div>';
+var t='<table><tr><th class="n" style="text-align:left">DAILY HABITS</th><th>GOAL</th>'+MN.map(function(x){return'<th>'+x.toUpperCase()+'</th>'}).join('')+'<th>TOTAL</th></tr>',yt=0;
+S.h.forEach(function(h){var tot=0;t+='<tr><td class="n">'+esc(h.n)+'</td><td>'+h.g+'</td>';for(var m=0;m<12;m++){var c=cnt(h.id,ym(Y,m));tot+=c;t+='<td'+(c&&c>=h.g?' class="w1"':'')+'>'+(c||'')+'</td>'}yt+=tot;t+='<td><b>'+tot+'</b></td></tr>'});t+='</table>';
+var ring=function(n,l,c){return'<div style="text-align:center;margin-bottom:16px"><div style="width:98px;height:98px;border-radius:50%;border:3px solid '+c+';display:grid;place-items:center;margin:auto;background:#fff;box-shadow:0 6px 0 rgba(0,0,0,.08)"><div><b style="font-size:28px">'+n+'</b><div style="font-size:9px;letter-spacing:1px;color:#5b6785;font-weight:700">'+l+'</div></div></div></div>'};
+return o+'<div class="row" style="align-items:flex-start"><div style="flex:3;min-width:300px"><div class="card"><h2>MONTHLY GOALS</h2>'+ch+'</div><div class="card scroll">'+t+'</div></div><div class="card" style="flex:1;min-width:150px">'+ring(S.h.length,'DAILY<br>HABITS','#0f45d4')+ring(S.w.length,'WEEKLY<br>HABITS','#8a5cf0')+ring(yt,'CHECK-INS<br>THIS YEAR','#f08a76')+'</div></div>'}
+function render(){$nav();document.getElementById('app').innerHTML=(tab=='monthly'?'':hero())+{daily:daily,weekly:weekly,monthly:monthly2,todo:todo}[tab]()}
+function $nav(){document.getElementById('nav').innerHTML=TABS.map(function(t){return'<button data-t="'+t[0]+'" class="'+(t[0]==tab?'on':'')+'">'+t[1]+'</button>'}).join('')}
+document.getElementById('nav').onclick=function(e){var t=e.target.dataset.t;if(t){tab=t;render()}};
+
+document.getElementById('rs').onclick=function(){if(confirm('Erase all data and start fresh?')){S=JSON.parse(JSON.stringify(DEF));save();render()}};
+var app=document.getElementById('app');
+app.onchange=function(e){var a=e.target.dataset.a,i=+e.target.dataset.i,v=e.target.value,k=e.target.dataset.k,b0=stats();
+if(a=='mo')M=+v;else if(a=='yr')Y=+v||Y;
+else if(a=='hn'){S.h[i].n=v;save();return}else if(a=='wn'){S.w[i].n=v;save();return}
+else if(a=='hg')S.h[i].g=+v||1;else if(a=='wg')S.w[i].g=+v||1;
+else if(a=='ck'){if(e.target.checked)S.c[k]=1;else delete S.c[k]}
+else if(a=='wk'){if(e.target.checked)S.wc[k]=1;else delete S.wc[k]}
+else if(a=='tk'){S.t[ym(Y,M)][i].d=e.target.checked}
+save();var ok=e.target.checked,b1=stats();render();
+var cr=(ok&&(a=='ck'||a=='wk'))?colRun(a,k):0;
+if(cr>=3&&cr%3==0)hooray(cr);else if(ok&&(a=='ck'||a=='wk'||a=='tk'))toast(b1.lv>b0.lv?'🎉 LEVEL UP! You are Level '+b1.lv:b1.pf>b0.pf?'🏆 PERFECT DAY! All quests done':b1.nb>b0.nb?'🏅 Badge unlocked!':'+'+(a=='wk'?25:a=='tk'?5:10)+' XP ⚡')};
+app.onclick=function(e){var a=e.target.dataset.a,i=+e.target.dataset.i,pre=ym(Y,M);if(!a)return;
+if(a=='ha')S.h.push({id:'h'+Date.now(),n:'New habit',g:25});
+else if(a=='hd'&&confirm('Delete this habit?'))S.h.splice(i,1);
+else if(a=='wa')S.w.push({id:'w'+Date.now(),n:'New weekly habit',g:4});
+else if(a=='wd'&&confirm('Delete this habit?'))S.w.splice(i,1);
+else if(a=='ta'){var t=document.getElementById('ti').value.trim();if(!t)return;(S.t[pre]=S.t[pre]||[]).push({t:t,d:false})}
+else if(a=='td')S.t[pre].splice(i,1);else return;
+save();render()};
+var run=0,bg=document.getElementById('bg'),bx=bg.getContext('2d'),fx=document.getElementById('fx'),fc=fx.getContext('2d'),W,H,P=[],CF=[],mx=0,my=0,COL=['#0f45d4','#6a3df0','#f4a79a','#ffd84d','#6cc27a'];
+function rs(){W=bg.width=fx.width=innerWidth;H=bg.height=fx.height=innerHeight}rs();addEventListener('resize',rs);
+var IC=['🪙','⭐','💎','🎮','🏆','🚀','🔥','👾','🌟'],gy=0;for(var q=0;q<26;q++)P.push({x:Math.random(),y:Math.random(),r:16+Math.random()*22,s:.0003+Math.random()*.0008,i:IC[q%9],z:.5+Math.random()*.8,ph:Math.random()*6});
+function loop(){bx.clearRect(0,0,W,H);gy=(gy+.6)%40;var hz=H*.62;bx.strokeStyle='rgba(15,69,212,.22)';bx.lineWidth=1.2;
+for(var gi=-20;gi<=20;gi++){bx.beginPath();bx.moveTo(W/2+gi*12+mx*60,hz);bx.lineTo(W/2+gi*(W/9)+mx*60,H);bx.stroke()}
+for(var gj=0;gj<10;gj++){var tz=(gj*40+gy)/400,yy=hz+(H-hz)*tz*tz;bx.beginPath();bx.moveTo(0,yy);bx.lineTo(W,yy);bx.stroke()}
+P.forEach(function(p){p.y-=p.s;if(p.y<-.08){p.y=1.08;p.x=Math.random()}var x=p.x*W+mx*p.z*40,y=p.y*H+Math.sin(p.ph+p.y*14)*8;bx.save();bx.translate(x,y);bx.rotate(Math.sin(p.ph+p.y*9)*.4);bx.globalAlpha=.55;bx.font=(p.r*p.z)+'px serif';bx.textAlign='center';bx.textBaseline='middle';bx.fillText(p.i,0,0);bx.restore()});
+fc.clearRect(0,0,W,H);CF=CF.filter(function(c){return c.y<H+20&&c.l>0});CF.forEach(function(c){c.vy+=.12;c.x+=c.vx;c.y+=c.vy;c.a+=c.va;c.l--;fc.save();fc.translate(c.x,c.y);fc.rotate(c.a);fc.fillStyle=c.c;fc.fillRect(-c.w/2,-c.h/2,c.w,c.h*Math.abs(Math.cos(c.a*2))+1);fc.restore()});requestAnimationFrame(loop)}loop();
+function boom(n){var C=['#0f45d4','#6a3df0','#f4a79a','#ffd84d','#6cc27a','#ffffff'];for(var i=0;i<n;i++){var l=i%3,sd=l==0;CF.push({x:l==2?Math.random()*W:(sd?W*.05:W*.95),y:l==2?-10:H*.75,vx:l==2?(Math.random()-.5)*3:(sd?1:-1)*(2+Math.random()*7),vy:l==2?Math.random()*3:-(9+Math.random()*10),w:6+Math.random()*8,h:8+Math.random()*10,a:Math.random()*6,va:(Math.random()-.5)*.4,c:C[i%6],l:280})}}
+function clap(){try{var A=window.AudioContext||window.webkitAudioContext,ac=new A();[523,659,784,1047].forEach(function(f,i){var o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.type='triangle';g.gain.setValueAtTime(.15,ac.currentTime+i*.1);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+i*.1+.3);o.connect(g);g.connect(ac.destination);o.start(ac.currentTime+i*.1);o.stop(ac.currentTime+i*.1+.35)});
+for(var i=0;i<70;i++){var t=ac.currentTime+.3+i*.035+Math.random()*.03,b=ac.createBuffer(1,ac.sampleRate*.06,ac.sampleRate),d=b.getChannelData(0);for(var j=0;j<d.length;j++)d[j]=(Math.random()*2-1)*Math.pow(1-j/d.length,3);var s=ac.createBufferSource();s.buffer=b;var f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=1200+Math.random()*2500;var g=ac.createGain();g.gain.value=.6*(1-i/90);s.connect(f);f.connect(g);g.connect(ac.destination);s.start(t)}}catch(e){}}
+function hooray(n){var M2=['HOORAY!','AMAZING!','UNSTOPPABLE!','LEGENDARY!'],h=document.getElementById('hy');document.getElementById('hyt').textContent=M2[Math.min(Math.max(n/3-1,0),3)];document.getElementById('hys').textContent=n+' IN A COLUMN · YOU’RE ON FIRE';h.className='';void h.offsetWidth;h.className='on';boom(240);clap();setTimeout(function(){h.className=''},2500)}
+document.getElementById('tc').onclick=function(){hooray(3)};
+document.addEventListener('mousemove',function(e){mx=e.clientX/W-.5;my=e.clientY/H-.5;var h=document.querySelector('.hero');if(h)h.style.transform='perspective(900px) rotateY('+mx*8+'deg) rotateX('+(-my*8)+'deg)'});
+render();
+</script></body></html>
